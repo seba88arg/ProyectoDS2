@@ -8,20 +8,34 @@ Proyecto del curso Data Science de Coderhouse, en dos partes.
 
 Análisis de las variables que hacen a la calidad de vida (costo de vida, poder adquisitivo, seguridad, salud, contaminación, precio de la vivienda) para ver cuáles se relacionan entre sí e identificar los países con mejor equilibrio.
 
-- Limpieza de valores nulos y descarte de columnas con poca cobertura.
-- Análisis bivariado entre costo de vida y poder adquisitivo, las variables más correlacionadas.
+- Limpieza: los 0 del dataset son datos faltantes y se tratan como tales, para que no distorsionen correlaciones ni promedios.
+- Análisis bivariado entre seguridad y sistema de salud, las variables más correlacionadas (0.56).
 - Rankings por seguridad, atención médica, costo de vida, contaminación y relación entre precio de vivienda y salario.
-- Selección de los 24 países o territorios con mejor balance entre costo de vida, seguridad y sistema de salud.
+- Selección de 22 países o territorios con muy alto poder adquisitivo y seguridad y salud por encima de la media, y un ranking combinado por percentiles.
 
 ## 2. Predicción de temperatura
 
-Base de un predictor de temperatura por ciudad, pensado para alimentar un selector en Power BI o Tableau.
+Predice la temperatura media de **mañana** en Buenos Aires con los datos de hoy. Base para un selector por ciudad en Power BI o Tableau.
 
-- Comparación de regresión lineal, Random Forest y Gradient Boosting.
-- Validación cruzada con KFold y búsqueda de hiperparámetros con RandomizedSearchCV.
+- Separación temporal: entrena con 1950–2014 y evalúa con 2015–2025.
+- Comparación contra dos predicciones ingenuas (mañana igual que hoy, y el promedio histórico del día).
+- Regresión lineal, Random Forest y Gradient Boosting, con búsqueda de hiperparámetros y validación cruzada temporal.
+
+**Resultado:** el mejor modelo erra en promedio **1,3 °C** (R² 0,91), un 26 % menos que suponer que mañana hace lo mismo que hoy.
 
 ## Datos
 
-Datasets públicos de Kaggle, descargados en el cuaderno con `kagglehub`.
+Datasets públicos de Kaggle, incluidos en `data/` (el clima, solo Buenos Aires) para que el cuaderno corra sin cuenta de Kaggle:
+[Quality of Life for each country](https://www.kaggle.com/datasets/ahmedmohamed2003/quality-of-life-for-each-country) y
+[Capital cities of the world weather data](https://www.kaggle.com/datasets/bwandowando/capital-cities-of-the-world-weather-data).
+
+## Cómo correrlo
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn scipy pyarrow
+jupyter notebook calidad_de_vida_paises.ipynb
+```
+
+Corre de punta a punta en un par de minutos.
 
 **Stack:** Python · pandas · Matplotlib · Seaborn · scikit-learn
